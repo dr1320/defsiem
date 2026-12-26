@@ -160,5 +160,12 @@ jobs:
                                  -o -name 'slsa-provenance.json' \))
           pre=()
           [[ "${GITHUB_REF_NAME}" == *-* ]] && pre=(--prerelease)
-          gh release create "${GITHUB_REF_NAME}" "${files[@]}" --repo "${GITHUB_REPOSITORY}" \
-             --title "DefSIEM ${GITHUB_REF_NAME}" --generate-notes --verify-tag "${pre[@]}"
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            # A release made by hand for this tag (e.g. on the GitHub web page): attach the files to it
+            echo "::notice title=Release::${GITHUB_REF_NAME} already exists; uploading the built files to it"
+            gh release upload "${GITHUB_REF_NAME}" "${files[@]}" --repo "${GITHUB_REPOSITORY}" --clobber
+            gh release edit "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "DefSIEM ${GITHUB_REF_NAME}" "${pre[@]}"
+          else
+            gh release create "${GITHUB_REF_NAME}" "${files[@]}" --repo "${GITHUB_REPOSITORY}" \
+               --title "DefSIEM ${GITHUB_REF_NAME}" --generate-notes --verify-tag "${pre[@]}"
+          fi
