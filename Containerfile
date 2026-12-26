@@ -17,7 +17,7 @@ RUN python -m venv /opt/defsiem \
 FROM docker.io/library/python:3.12-slim-bookworm
 LABEL org.opencontainers.image.title="DefSIEM" \
       org.opencontainers.image.description="Security information and event management for closed and air-gapped networks" \
-      org.opencontainers.image.source="https://github.com/dramitsinghindia/defsiem" \
+      org.opencontainers.image.source="https://github.com/dr1320/defsiem" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 # Pick up OS security fixes published after the base image was built.
 RUN apt-get update -qq && apt-get upgrade -y -qq && rm -rf /var/lib/apt/lists/*

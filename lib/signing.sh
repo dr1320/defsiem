@@ -70,12 +70,12 @@ _sign_write_provenance() {
         "predicateType": "https://slsa.dev/provenance/v1",
         "predicate": {
           "buildDefinition": {
-            "buildType": "https://github.com/dramitsinghindia/defsiem/build/v1",
+            "buildType": "https://github.com/dr1320/defsiem/build/v1",
             "externalParameters": { "version": $version, "target": $target },
             "internalParameters": { "SOURCE_DATE_EPOCH": $epoch, "signed": ($signed == "1"),
                                     "dirtyWorkingTree": ($dirty != "0") },
             "resolvedDependencies": [
-              { "uri": "git+https://github.com/dramitsinghindia/defsiem", "digest": { "gitCommit": $commit } }
+              { "uri": "git+https://github.com/dr1320/defsiem", "digest": { "gitCommit": $commit } }
             ]
           },
           "runDetails": {

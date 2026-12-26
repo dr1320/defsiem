@@ -2,8 +2,8 @@
 
 **Security information and event management for closed, captive and air-gapped networks.**
 
-[![CI](https://github.com/dramitsinghindia/defsiem/actions/workflows/ci.yml/badge.svg)](https://github.com/dramitsinghindia/defsiem/actions/workflows/ci.yml)
-[![Release](https://github.com/dramitsinghindia/defsiem/actions/workflows/release.yml/badge.svg)](https://github.com/dramitsinghindia/defsiem/actions/workflows/release.yml)
+[![CI](https://github.com/dr1320/defsiem/actions/workflows/ci.yml/badge.svg)](https://github.com/dr1320/defsiem/actions/workflows/ci.yml)
+[![Release](https://github.com/dr1320/defsiem/actions/workflows/release.yml/badge.svg)](https://github.com/dr1320/defsiem/actions/workflows/release.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 
 DefSIEM collects security telemetry from endpoints and network devices, normalises it, detects attacks
@@ -115,7 +115,7 @@ The release's container image is also published to GitHub Packages, byte-for-byt
 attached to the release:
 
 ```bash
-podman pull ghcr.io/dramitsinghindia/defsiem:1.2.0    # or :1.2, :latest
+podman pull ghcr.io/dr1320/defsiem:1.2.0    # or :1.2, :latest
 ```
 
 On a network with no internet access, use the `.oci.tar` from the release instead

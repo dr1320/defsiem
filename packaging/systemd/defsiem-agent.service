@@ -1,6 +1,6 @@
 [Unit]
 Description=DefSIEM endpoint agent
-Documentation=https://github.com/dramitsinghindia/defsiem
+Documentation=https://github.com/dr1320/defsiem
 After=network-online.target
 Wants=network-online.target
 

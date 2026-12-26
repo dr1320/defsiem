@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please **do not open public issues for security problems.** Report them privately through
-[GitHub Security Advisories](https://github.com/dramitsinghindia/defsiem/security/advisories/new).
+[GitHub Security Advisories](https://github.com/dr1320/defsiem/security/advisories/new).
 Include affected versions, reproduction steps and impact. Expect an acknowledgement within 3 business
 days and a remediation plan within 14 days for confirmed issues.
 

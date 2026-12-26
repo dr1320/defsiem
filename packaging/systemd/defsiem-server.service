@@ -1,6 +1,6 @@
 [Unit]
 Description=DefSIEM server (detection engine, agent channel, console)
-Documentation=https://github.com/dramitsinghindia/defsiem
+Documentation=https://github.com/dr1320/defsiem
 After=network-online.target
 Wants=network-online.target
 
