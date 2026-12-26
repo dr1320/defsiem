@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Releases publish the container image to GitHub Packages (`ghcr.io/dramitsinghindia/defsiem`), copied
+  from the release's own archive after checking it against `SHA256SUMS`. The `Packages` workflow can
+  publish an existing release by hand.
+
+### Fixed
+- The release pipeline attaches its files to a release that already exists for the tag, instead of failing.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

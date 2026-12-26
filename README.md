@@ -111,6 +111,15 @@ sudo ./defsiem_build.sh --target all
 ```
 
 Pushing a version tag (`vX.Y.Z`) runs the same pipeline in GitHub Actions and publishes a release.
+The release's container image is also published to GitHub Packages, byte-for-byte the archive
+attached to the release:
+
+```bash
+podman pull ghcr.io/dramitsinghindia/defsiem:1.2.0    # or :1.2, :latest
+```
+
+On a network with no internet access, use the `.oci.tar` from the release instead
+(`podman load -i defsiem-<v>-x86_64.oci.tar`) and push it to your internal registry.
 
 ## Repository layout
 

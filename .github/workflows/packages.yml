@@ -1,0 +1,73 @@
+# Publish a release's container image to GitHub Packages (ghcr.io).
+# Runs after every release (called by release.yml) and by hand for an existing release.
+# The image is the exact OCI archive attached to the release, checked against its SHA256SUMS:
+# nothing is rebuilt, so the registry copy matches the SBOM, Grype report and provenance.
+name: Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v1.2.0
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: packages-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  container:
+    name: Container image to ghcr.io
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the tag
+        run: |
+          [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]] || { echo "::error::not a release tag: ${TAG}"; exit 1; }
+      - name: Download the image archive and checksums from the release
+        run: |
+          gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --dir release \
+            --pattern '*.oci.tar' --pattern SHA256SUMS
+          ls -l release
+      - name: Verify the archive against SHA256SUMS
+        run: |
+          cd release
+          f="$(ls -- *.oci.tar)"
+          want="$(awk -v n="${f}" '{p=$2; sub(/^\*/, "", p); k=split(p, a, "/"); if (a[k] == n) print $1}' SHA256SUMS)"
+          got="$(sha256sum -- "${f}" | cut -d' ' -f1)"
+          [[ -n "${want}" && "${want}" == "${got}" ]] || { echo "::error::${f} does not match SHA256SUMS"; exit 1; }
+          echo "ARCHIVE=release/${f}" >> "${GITHUB_ENV}"
+      - name: Push to ghcr.io
+        run: |
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          v="${TAG#v}"
+          tags=("${v}")
+          if [[ "${v}" != *-* ]]; then
+            tags+=("${v%.*}" latest)      # 1.2.0 -> also 1.2 and latest
+          fi
+          skopeo login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin <<< "${GH_TOKEN}"
+          for t in "${tags[@]}"; do
+            skopeo copy --retry-times 3 --preserve-digests "oci-archive:${ARCHIVE}" "docker://${repo}:${t}"
+          done
+          digest="$(skopeo inspect --format '{{.Digest}}' "docker://${repo}:${v}")"
+          echo "::notice title=Container image::${repo}:${v} (${tags[*]}) ${digest}"
+          {
+            echo "### Container image"
+            echo
+            echo "\`podman pull ${repo}:${v}\`"
+            echo
+            echo "Tags: ${tags[*]} — digest \`${digest}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"

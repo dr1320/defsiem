@@ -169,3 +169,13 @@ jobs:
             gh release create "${GITHUB_REF_NAME}" "${files[@]}" --repo "${GITHUB_REPOSITORY}" \
                --title "DefSIEM ${GITHUB_REF_NAME}" --generate-notes --verify-tag "${pre[@]}"
           fi
+
+  packages:
+    name: Container image to GitHub Packages
+    needs: publish
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/packages.yml
+    with:
+      tag: ${{ github.ref_name }}
